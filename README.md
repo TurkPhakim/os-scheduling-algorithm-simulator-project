@@ -91,16 +91,16 @@ git -v
 
 💻 Installation & Run Guide
 1. Clone the Repository :
+
 git clone https://github.com/<your-username>/scheduling-algorithm-simulator.git
 cd scheduling-algorithm-simulator
 
 2. Install Dependencies : npm install
 
 3. Run the Development Server : npm run start
-/ If using Vite instead of Angular default builder: npm run dev
+   If using Vite instead of Angular default builder: npm run dev
 
 4. Then open your browser and go to: http://localhost:4200
-If using Vite instead of Angular default builder:
 
 ---
 
