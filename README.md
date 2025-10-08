@@ -92,8 +92,8 @@ git -v
 💻 Installation & Run Guide
 1. Clone the Repository :
 
-git clone https://github.com/<your-username>/scheduling-algorithm-simulator.git
-cd scheduling-algorithm-simulator
+git clone https://github.com/TurkPhakimos-scheduling-algorithm-simulator-project.git
+cd os-scheduling-algorithm-simulator-project
 
 2. Install Dependencies : npm install
 
