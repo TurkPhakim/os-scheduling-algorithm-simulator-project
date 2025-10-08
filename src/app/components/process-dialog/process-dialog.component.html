@@ -1,0 +1,82 @@
+@if (visible) {
+<div class="fixed inset-0 z-50 flex items-center justify-center">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/40" (click)="close()" aria-hidden="true"></div>
+
+  <!-- Dialog -->
+  <div
+    role="dialog"
+    aria-modal="true"
+    class="relative bg-surface border border-border rounded-2xl w-[95%] max-w-md p-6 shadow-soft"
+  >
+    <!-- Header -->
+    <h3 class="text-2xl font-display text-primary font-semibold mb-4">
+      {{ title }}
+    </h3>
+
+    <div class="grid gap-3">
+      <!-- Arrival Time -->
+      <label class="grid gap-1">
+        <span class="text-base text-textLight font-medium">Arrival Time</span>
+        <input
+          type="number"
+          min="0"
+          [(ngModel)]="value.arrival"
+          class="bg-background border border-border rounded-xl px-3 py-2 text-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+        />
+      </label>
+
+      <!-- Burst Time -->
+      <label class="grid gap-1">
+        <span class="text-base text-textLight font-medium">Burst Time</span>
+        <input
+          type="number"
+          min="1"
+          [(ngModel)]="value.burst"
+          class="bg-background border border-border rounded-xl px-3 py-2 text-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+        />
+      </label>
+
+      <!-- Priority -->
+      <label class="grid gap-1">
+        <span class="text-base text-textLight font-medium">Priority</span>
+        <input
+          type="number"
+          min="1"
+          [(ngModel)]="value.priority"
+          class="bg-background border border-border rounded-xl px-3 py-2 text-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+        />
+      </label>
+    </div>
+
+    <!-- Buttons -->
+    <div class="mt-4 flex justify-end gap-2">
+      <button
+        type="button"
+        (click)="close()"
+        class="group relative inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-white text-base font-medium bg-danger shadow-soft ring-1 ring-danger/40 transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5 hover:shadow-card active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger/50"
+      >
+        <span class="mr-1 text-base">✕</span>
+        Cancel
+        <span
+          class="pointer-events-none absolute inset-0 rounded-lg opacity-0 group-hover:opacity-10 transition-opacity duration-200 bg-white"
+        ></span>
+      </button>
+
+      <button
+        type="button"
+        (click)="save()"
+        [disabled]="value.arrival < 0 || value.burst <= 0"
+        class="group relative inline-flex items-center justify-center px-4 py-1.5 rounded-lg text-white text-base font-semibold bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary2)] shadow-soft ring-1 ring-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card hover:from-[var(--color-primary2)] hover:to-[var(--color-primary)] active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60 disabled:cursor-not-allowed"
+        title="Arrival ≥ 0, Burst > 0, Priority ≥ 1 (optional)"
+      >
+        <span class="mr-1 text-base">✓</span>
+        Confirm
+        <span
+          class="pointer-events-none absolute inset-0 rounded-lg opacity-0 group-hover:opacity-10 transition-opacity duration-200 bg-white"
+        ></span>
+      </button>
+    </div>
+  </div>
+</div>
+}

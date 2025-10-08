@@ -1,0 +1,83 @@
+<section class="bg-surface border border-border rounded-2xl p-4 shadow-soft">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-3">
+    <h2 class="text-2xl font-display text-primary font-semibold">Processes</h2>
+
+    <!-- Add Button -->
+    <button
+      type="button"
+      (click)="openAdd()"
+      class="group inline-flex items-center px-4 py-2 rounded-xl text-white bg-secondary ring-1 ring-secondary/30 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card active:translate-y-0"
+      title="Add Process"
+    >
+      <span class="text-2xl leading-none">＋</span>
+      <span class="text-base font-medium">ADD</span>
+      <span
+        class="pointer-events-none absolute inset-0 rounded-xl opacity-0 group-hover:opacity-10 bg-white transition-opacity"
+      ></span>
+    </button>
+  </div>
+
+  <!-- Table -->
+  @if (items().length === 0) {
+  <div class="flex items-center justify-center py-10">
+    <div class="text-xl font-semibold text-danger text-center">No processes</div>
+  </div>
+  } @else {
+  <div class="overflow-x-auto">
+    <table class="w-full text-lg">
+      <thead>
+        <tr class="text-textLight border-b border-border">
+          <th class="py-1 text-center">Process ID</th>
+          <th class="py-1 text-center">Arrival Time</th>
+          <th class="py-1 text-center">Burst Time</th>
+          <th class="py-1 text-center">Priority</th>
+          <th class="w-44 text-right"></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (p of items(); track p.pid) {
+        <tr class="border-b border-border">
+          <td class="py-2 text-center">P{{ p.pid }}</td>
+          <td class="py-2 text-center">{{ p.arrival }}</td>
+          <td class="py-2 text-center">{{ p.burst }}</td>
+          <td class="py-2 text-center">{{ p.priority ?? '—' }}</td>
+          <td class="py-2 pr-2">
+            <div class="flex justify-end gap-2">
+              <button
+                type="button"
+                (click)="openEdit(p)"
+                class="px-3 py-1.5 text-sm rounded-lg border border-primary text-primary hover:bg-primary/10 transition-colors"
+                title="Edit Process"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                (click)="remove(p.pid)"
+                class="px-3 py-1.5 text-sm rounded-lg border border-danger text-danger hover:bg-danger-weak transition-colors"
+                title="Delete Process"
+              >
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</section>
+
+<!-- Dialog -->
+<app-process-dialog
+  [visible]="dialogVisible()"
+  [title]="dialogTitle()"
+  [value]="draft()"
+  (closed)="onDialogClose()"
+  (saved)="onDialogSave($event)"
+>
+</app-process-dialog>

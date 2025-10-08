@@ -1,1 +1,256 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+/* ---------------------------------------
+   🍃 Earthy Brown–Green Theme
+   - class: bg-*, text-*, border-*, shadow-*, rounded-*
+---------------------------------------- */
+
+/* Design tokens */
+@layer base {
+  :root {
+    /* Green scale */
+    --green-100: #edf1d6;
+    --green-300: #9dc08b;
+    --green-500: #609966;
+    --green-800: #40513b;
+
+    /* Brown scale */
+    --brown-700: #7d5a50;
+    --brown-500: #b4846c;
+    --brown-300: #e5b299;
+    --brown-100: #fcdec0;
+
+    /* Red scale */
+    --red-100: #fde2e2;
+    --red-500: #eb6a6a;
+    --red-700: #b32727;
+
+    /* Orange scale */
+    --orange-100: #fff1db;
+    --orange-500: #da9011;
+    --orange-700: #b45309;
+
+    /* Blue scale */
+    --blue-100: #e6f0ff;
+    --blue-500: #3b82f6;
+    --blue-700: #1d4ed8;
+
+    /* Theme mapping */
+    --color-primary: var(--green-500);
+    --color-primary2: var(--green-300);
+    --color-secondary: var(--brown-500);
+    --color-secondary2: var(--brown-300);
+    --color-accent: var(--brown-100);
+
+    --color-background: var(--green-100);
+    --color-surface: #ffffff;
+    --color-border: #dde6cc;
+
+    --color-text: var(--green-800);
+    --color-text-light: var(--brown-700);
+
+    --color-danger: var(--red-500);
+    --color-danger-bg: var(--red-100);
+
+    --color-warning: var(--orange-700);
+    --color-complete: var(--orange-500);
+    --color-warning-bg: var(--orange-100);
+
+    --color-info: var(--blue-500);
+    --color-info-bg: var(--blue-100);
+
+    /* Font */
+    --font-sans: 'Poppins', 'Prompt', 'Nunito', sans-serif;
+    --font-display: 'Quicksand', 'Poppins', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  /* Base global */
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Utilities */
+@layer utilities {
+  /* Background */
+  .bg-primary {
+    background-color: var(--color-primary);
+  }
+  .bg-primary2 {
+    background-color: var(--color-primary2);
+  }
+  .bg-secondary {
+    background-color: var(--color-secondary);
+  }
+  .bg-secondary2 {
+    background-color: var(--color-secondary2);
+  }
+  .bg-accent {
+    background-color: var(--color-accent);
+  }
+  .bg-background {
+    background-color: var(--color-background);
+  }
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+  .bg-border {
+    background-color: var(--color-border);
+  }
+  .bg-text {
+    background-color: var(--color-text);
+  }
+  .bg-textLight {
+    background-color: var(--color-text-light);
+  }
+
+  .bg-danger {
+    background-color: var(--color-danger);
+  }
+  .bg-danger-weak {
+    background-color: var(--color-danger-bg);
+  }
+  .bg-warning {
+    background-color: var(--color-warning);
+  }
+  .bg-warning-weak {
+    background-color: var(--color-warning-bg);
+  }
+  .bg-info {
+    background-color: var(--color-info);
+  }
+  .bg-info-weak {
+    background-color: var(--color-info-bg);
+  }
+
+  /* Text */
+  .text-primary {
+    color: var(--color-primary);
+  }
+  .text-primary2 {
+    color: var(--color-primary2);
+  }
+  .text-secondary {
+    color: var(--color-secondary);
+  }
+  .text-secondary2 {
+    color: var(--color-secondary2);
+  }
+  .text-accent {
+    color: var(--color-accent);
+  }
+  .text-text {
+    color: var(--color-text);
+  }
+  .text-textLight {
+    color: var(--color-text-light);
+  }
+
+  .text-danger {
+    color: var(--color-danger);
+  }
+  .text-warning {
+    color: var(--color-warning);
+  }
+  .text-complete {
+    color: var(--color-complete);
+  }
+  .text-info {
+    color: var(--color-info);
+  }
+
+  /* Border */
+  .border-primary {
+    border-color: var(--color-primary);
+  }
+  .border-secondary {
+    border-color: var(--color-secondary);
+  }
+  .border-accent {
+    border-color: var(--color-accent);
+  }
+  .border-border {
+    border-color: var(--color-border);
+  }
+
+  .border-danger {
+    border-color: var(--color-danger);
+  }
+  .border-warning {
+    border-color: var(--color-warning);
+  }
+  .border-info {
+    border-color: var(--color-info);
+  }
+
+  /* Fonts */
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Shadows */
+  .shadow-soft {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  }
+  .shadow-card {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Radius override */
+  .rounded-xl {
+    border-radius: 1rem;
+  }
+  .rounded-2xl {
+    border-radius: 1.5rem;
+  }
+}
+
+@layer utilities {
+  .text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  .text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+  .text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+  .text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+  .text-3xl {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+  .text-4xl {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}

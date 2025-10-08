@@ -1,0 +1,112 @@
+<section class="bg-surface border border-border rounded-2xl p-4 shadow-soft">
+  <div class="flex flex-wrap items-end gap-x-6 gap-y-3">
+    <!-- Algorithm -->
+    <div class="flex flex-col">
+      <label class="block text-lg text-textLight font-medium mb-2">Algorithm</label>
+
+      <div class="relative">
+        <select
+          class="bg-background border border-border rounded-xl px-3 pr-8 py-2 min-w-48 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-base appearance-none w-full"
+          [ngModel]="algorithm"
+          (ngModelChange)="setAlgorithm($event)"
+          aria-label="Select scheduling algorithm"
+        >
+          <option *ngFor="let o of algoOptions" [ngValue]="o.value">{{ o.label }}</option>
+        </select>
+
+        <svg
+          class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-textLight opacity-70"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.25a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Quantum (Only RR Algorithm) -->
+    @if (rrMode) {
+    <div class="flex flex-col">
+      <label class="block text-lg text-textLight font-medium mb-2">Quantum</label>
+      <input
+        type="number"
+        min="1"
+        class="bg-background border border-border rounded-xl px-3 py-2 w-24 md:w-28 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-base"
+        [ngModel]="quantum"
+        (ngModelChange)="setQuantum($event)"
+        aria-label="Round Robin time quantum"
+      />
+    </div>
+    }
+
+    <!-- Actions -->
+    <div class="md:ml-auto flex gap-2 self-end">
+      <!-- Run Process -->
+      <button
+        class="group relative inline-flex items-center justify-center px-4 py-2 rounded-lg text-white text-base font-semibold bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-primary2)] ring-1 ring-primary/40 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card hover:from-[var(--color-primary2)] hover:to-[var(--color-primary)] active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed"
+        [disabled]="!canRun || (rrMode && (!quantum || quantum < 1))"
+        (click)="run()"
+        title="Run Process"
+      >
+        Run Process
+        <span
+          class="pointer-events-none absolute inset-0 rounded-lg opacity-0 group-hover:opacity-10 bg-white transition-opacity"
+        ></span>
+      </button>
+
+      <!-- Clear All -->
+      <button
+        class="px-4 py-2 rounded-lg text-base font-medium border border-danger text-danger hover:bg-danger-weak transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-danger/40"
+        (click)="openConfirm()"
+        title="Clear All"
+      >
+        Clear All
+      </button>
+    </div>
+
+    <!-- Hint -->
+    <div class="w-full text-base text-textLight">
+      Processes: <b class="text-primary">{{ processCount() }}</b>
+    </div>
+  </div>
+
+  @if (confirmOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/40" (click)="closeConfirm()" aria-hidden="true"></div>
+
+    <!-- Dialog -->
+    <div
+      role="dialog"
+      aria-modal="true"
+      class="relative bg-surface border border-border rounded-2xl w-[95%] max-w-md p-6 shadow-soft"
+    >
+      <h3 class="text-xl font-display text-danger font-semibold mb-2">Clear All Data?</h3>
+      <p class="text-textLight mb-4">
+        This will remove all processes and results. This action cannot be undone.
+      </p>
+
+      <div class="mt-2 flex justify-end gap-2">
+        <button
+          class="px-4 py-2 rounded-xl border border-border text-base hover:bg-background transition-colors"
+          (click)="closeConfirm()"
+        >
+          Cancel
+        </button>
+
+        <button
+          class="px-4 py-2 rounded-xl text-base font-medium text-white bg-danger hover:bg-danger-strong transition-colors"
+          (click)="confirmClear()"
+        >
+          Yes, clear all
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+</section>

@@ -1,0 +1,83 @@
+<!-- Section 1:  Metrics -->
+<section class="bg-surface border border-border rounded-2xl p-4 shadow-soft mb-4">
+  <h2 class="text-2xl font-display text-primary font-semibold mb-3">Metrics</h2>
+
+  @if (!result()) {
+  <div class="flex items-center justify-center py-10">
+    <div class="text-xl font-semibold text-danger text-center">No result to summarize yet.</div>
+  </div>
+  } @else {
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+    <div class="rounded-xl bg-background p-4 border border-border w-full">
+      <div class="text-lg text-textLight font-medium mb-1">Avg Waiting</div>
+      <div class="text-4xl font-display text-primary text-right tabular-nums">
+        {{ avgWaiting() | number : '1.0-2' }}
+      </div>
+    </div>
+
+    <div class="rounded-xl bg-background p-4 border border-border w-full">
+      <div class="text-lg text-textLight font-medium mb-1">Avg Turnaround</div>
+      <div class="text-4xl font-display text-secondary text-right tabular-nums">
+        {{ avgTurnaround() | number : '1.0-2' }}
+      </div>
+    </div>
+
+    <div class="rounded-xl bg-background p-4 border border-border w-full">
+      <div class="text-lg text-textLight font-medium mb-1">Throughput</div>
+      <div class="text-4xl font-display text-primary text-right tabular-nums">
+        {{ throughput() | number : '1.0-2' }}
+      </div>
+    </div>
+
+    <div class="rounded-xl bg-background p-4 border border-border w-full">
+      <div class="text-lg text-textLight font-medium mb-1">CPU Utilization</div>
+      <div class="text-4xl font-display text-secondary text-right tabular-nums">
+        {{ utilization() | number : '1.0-2' }}%
+      </div>
+    </div>
+  </div>
+  }
+</section>
+
+<!-- Section 2: Result Table  -->
+<section class="bg-surface border border-border rounded-2xl p-4 shadow-soft">
+  <h3 class="text-2xl font-display text-primary font-semibold mb-3">Result Table</h3>
+
+  @if (!result()) {
+  <div class="flex items-center justify-center py-10">
+    <div class="text-xl font-semibold text-danger text-center">No result yet.</div>
+  </div>
+  } @else {
+  <div class="overflow-x-auto">
+    <table class="w-full text-lg">
+      <thead>
+        <tr class="text-textLight border-b border-border">
+          <th class="py-1">Process ID</th>
+          <th class="py-1">Arrival Time</th>
+          <th class="py-1">Burst Time</th>
+          <th class="py-1">Waiting Time</th>
+          <th class="py-1">Turnaround Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of processes(); track p.pid) {
+        <tr class="border-b border-border">
+          <td class="py-2 text-center">P{{ p.pid }}</td>
+          <td class="py-2 text-center">{{ p.arrival }}</td>
+          <td class="py-2 text-center">{{ p.burst }}</td>
+          <td class="py-2 text-center">{{ result()!.waitingTimes[p.pid] }}</td>
+          <td class="py-2 text-center">{{ result()!.turnaroundTimes[p.pid] }}</td>
+        </tr>
+        }
+        <tr class="bg-background">
+          <td class="py-2 pl-4 font-medium text-left">Total</td>
+          <td class="py-2"></td>
+          <td class="py-2"></td>
+          <td class="py-2 text-center text-complete">{{ sumWaiting() }}</td>
+          <td class="py-2 text-center text-complete">{{ sumTurnaround() }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  }
+</section>
